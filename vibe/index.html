@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f3ea">
+  <title>사과 숫자 퍼즐</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell">
+    <header class="game-header">
+      <div class="brand-lockup">
+        <span class="brand-mark" aria-hidden="true">🍎</span>
+        <div>
+          <p class="eyebrow">APPLE PUZZLE</p>
+          <h1>사과 숫자 퍼즐</h1>
+        </div>
+      </div>
+      <button class="new-game-button" id="new-game" type="button">새 게임</button>
+    </header>
+
+    <section class="score-row" aria-label="게임 정보">
+      <div class="score-card">
+        <span class="stat-label">현재 점수</span>
+        <strong id="score">0</strong><span class="unit">점</span>
+      </div>
+      <div class="score-card selection-card" id="selection-card">
+        <span class="stat-label">선택한 합계</span>
+        <strong id="selection-total">0</strong><span class="unit">/ 10</span>
+      </div>
+      <div class="score-card timer-card">
+        <span class="stat-label">플레이 시간</span>
+        <strong id="timer">00:00</strong>
+      </div>
+    </section>
+
+    <section class="board-panel">
+      <div class="board-heading">
+        <div>
+          <p class="eyebrow">MAKE TEN</p>
+          <h2>인접한 사과를 이어 합계 10을 만들어보세요</h2>
+        </div>
+        <span class="apple-count" id="apple-count">48 apples</span>
+      </div>
+      <div class="board" id="board" role="grid" aria-label="사과 숫자 퍼즐 보드"></div>
+      <p class="status-message" id="status-message" aria-live="polite">사과를 누른 채 이웃 칸으로 움직여보세요.</p>
+      <div class="final-result" id="final-result" hidden aria-live="assertive">
+        <span class="final-result-label">TIME UP</span>
+        <strong>최종 점수 <b id="final-score">0</b>점</strong>
+      </div>
+    </section>
+
+    <footer class="game-footer">
+      <span>상하좌우와 대각선으로 연결할 수 있어요</span>
+      <span class="footer-dot" aria-hidden="true"></span>
+      <span>사과 1개 = 2점</span>
+    </footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

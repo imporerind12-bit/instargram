@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>Type Rush - 한글·영문 타자 게임</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Type Rush 홈">
+        <span class="brand-mark">TR</span>
+        <span>TYPE <b>RUSH</b></span>
+      </a>
+      <span class="session-label"><span class="live-dot"></span> 60초 타자 질주</span>
+    </header>
+
+    <section class="hero" id="top" aria-labelledby="page-title">
+      <div class="eyebrow">키보드 / 반응 속도 / 정확도</div>
+      <h1 id="page-title">나만의 <em>리듬</em>을 찾아보세요.</h1>
+      <p class="intro">한글과 영문 단어를 정확하게 입력하고,<br>나의 최고 기록을 넘어보세요.</p>
+    </section>
+
+    <section class="ready-panel panel" data-screen="ready" aria-labelledby="ready-title">
+      <div class="panel-number">01 / 준비</div>
+      <h2 id="ready-title">얼마나 빠르게 입력할 수 있나요?</h2>
+      <div class="rules">
+        <div><span>01</span><p>화면에 나타난 단어를 입력하세요.</p></div>
+        <div><span>02</span><p>정답을 맞히면 콤보가 올라갑니다.</p></div>
+        <div><span>03</span><p>60초 동안 모든 타수에 집중하세요.</p></div>
+      </div>
+      <div class="mode-picker" role="group" aria-label="타이핑 언어 선택">
+        <span class="mode-label">입력 언어</span>
+        <div class="mode-options">
+          <button class="mode-button" type="button" data-language="korean" aria-pressed="false">한글</button>
+          <button class="mode-button" type="button" data-language="english" aria-pressed="false">영문</button>
+          <button class="mode-button is-selected" type="button" data-language="mixed" aria-pressed="true">혼합</button>
+        </div>
+      </div>
+      <div class="sound-row">
+        <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="true">
+          <span class="sound-icon" aria-hidden="true">♪</span><span id="sound-label">소리 켜짐</span>
+        </button>
+        <span>브라우저에서 직접 생성되는 오리지널 사운드</span>
+      </div>
+      <button class="primary-button" id="start-button" type="button">
+        <span>게임 시작</span><span class="button-arrow" aria-hidden="true">↗</span>
+      </button>
+      <p class="best-line">최고 점수 <strong id="ready-best">0</strong>점</p>
+    </section>
+
+    <section class="game-panel panel is-hidden" data-screen="playing" aria-labelledby="game-title">
+      <div class="stats-row" aria-label="게임 통계">
+        <div class="stat-block timer-stat"><span class="stat-label">남은 시간</span><strong id="time-left">60</strong><span class="stat-unit">초</span></div>
+        <div class="stat-block"><span class="stat-label">점수</span><strong id="score">0</strong><span class="stat-unit">점</span></div>
+        <div class="stat-block combo-stat"><span class="stat-label">콤보</span><strong id="combo">0</strong><span class="stat-unit">연속</span></div>
+      </div>
+      <div class="word-zone">
+        <div class="panel-number">02 / 지금 입력</div>
+        <h2 id="game-title" class="sr-only">화면에 표시된 단어 입력하기</h2>
+        <div class="target-word" id="target-word" aria-live="polite"></div>
+        <p class="input-hint" id="input-hint">입력을 시작하면 기록이 시작됩니다</p>
+        <label class="sr-only" for="word-input">화면에 표시된 단어 입력하기</label>
+        <input id="word-input" class="word-input" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="input-hint" disabled>
+      </div>
+      <div class="game-footer"><span>정답 <strong id="correct-words">0</strong>개</span><span>ESC 키로 초기화</span></div>
+    </section>
+
+    <section class="result-panel panel is-hidden" data-screen="finished" aria-labelledby="result-title">
+      <div class="panel-number">03 / 결과</div>
+      <h2 id="result-title" tabindex="-1">시간이 끝났습니다.</h2>
+      <p class="result-message" id="result-message">좋은 기록입니다. 한 번 더 도전해볼까요?</p>
+      <div class="result-grid">
+        <div class="result-main"><span class="stat-label">최종 점수</span><strong id="final-score">0</strong><span>점</span></div>
+        <div class="result-item"><span class="stat-label">타수</span><strong id="final-keystrokes">0</strong><span class="result-unit">타/분</span></div>
+        <div class="result-item"><span class="stat-label">정확도</span><strong id="final-accuracy">0%</strong></div>
+        <div class="result-item"><span class="stat-label">정답 단어</span><strong id="final-words">0</strong><span class="result-unit">개</span></div>
+      </div>
+      <div class="result-bottom"><span>최고 점수 <strong id="result-best">0</strong>점</span><button class="primary-button" id="restart-button" type="button"><span>다시 하기</span><span class="button-arrow" aria-hidden="true">↗</span></button></div>
+    </section>
+
+    <footer class="site-footer"><span>정확하게, 빠르게.</span><span>© 2026 TYPE RUSH</span></footer>
+  </main>
+  <div class="sr-only" id="live-region" aria-live="polite"></div>
+</body>
+</html>
